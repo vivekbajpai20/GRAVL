@@ -1,0 +1,195 @@
+.support-page {
+  overflow-x: clip;
+}
+
+.support-layout {
+  --support-sticky-top: calc(84px + env(safe-area-inset-top, 0px));
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  align-items: start;
+  gap: clamp(36px, 6vw, 112px);
+  padding-block: clamp(48px, 6.5vw, 104px);
+}
+
+.support-sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 36px;
+}
+
+.support-title .eyebrow {
+  margin-bottom: 16px;
+}
+
+.support-title h1 {
+  max-width: 15ch;
+  font: 400 clamp(42px, 5vw, 76px)/1.02 var(--display);
+  letter-spacing: -.055em;
+  overflow-wrap: anywhere;
+}
+
+.support-nav {
+  max-width: 300px;
+}
+
+.support-nav ul,
+.support-manuals {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.support-nav a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.support-nav li:last-child a {
+  border-bottom: 1px solid var(--line);
+}
+
+.support-nav a[aria-current="page"] {
+  background: #E8F3F0;
+  color: var(--ink);
+  box-shadow: inset 2px 0 var(--teal);
+  font-weight: 500;
+}
+
+.support-nav a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.support-article {
+  min-width: 0;
+  padding-top: 32px;
+  color: var(--muted);
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.support-article :is(.support-intro, section) + section {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.support-article h2 {
+  margin-bottom: 12px;
+  color: var(--ink);
+  font: 500 clamp(22px, 2.3vw, 31px)/1.18 var(--display);
+  letter-spacing: -.03em;
+}
+
+.support-article .support-intro h2 {
+  font-size: clamp(28px, 3vw, 42px);
+}
+
+.support-policy-copy h3 {
+  color: var(--ink);
+  font: 500 18px/1.35 var(--display);
+}
+
+.support-policy-copy ul {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
+.support-policy-copy :is(p, ul, h3) + :is(p, ul, h3) {
+  margin-top: 12px;
+}
+
+.support-policy-copy li + li {
+  margin-top: 6px;
+}
+
+.support-article p a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--teal);
+  text-underline-offset: 4px;
+}
+
+.support-article a:hover {
+  text-decoration-color: currentColor;
+}
+
+.support-manuals {
+  display: grid;
+  gap: 8px;
+}
+
+.support-manuals a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  min-height: 50px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-btn);
+  background: var(--white);
+  color: var(--ink);
+}
+
+.support-manuals a:hover {
+  border-color: var(--teal);
+}
+
+.support-manual-action {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (min-width: 861px) and (min-height: 540px) {
+  .support-sidebar {
+    position: sticky;
+    top: var(--support-sticky-top);
+    min-height: min(520px, calc(100svh - var(--support-sticky-top) - 36px));
+  }
+}
+
+@media (max-width: 860px) {
+  .support-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-block: 36px 52px;
+  }
+
+  .support-sidebar {
+    gap: 24px;
+  }
+
+  .support-nav {
+    max-width: 480px;
+  }
+
+  .support-nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .support-nav a,
+  .support-nav li:last-child a {
+    height: 100%;
+    padding-inline: 9px;
+    border: 1px solid var(--line);
+    border-radius: var(--r-btn);
+    font-size: 13px;
+  }
+
+  .support-article {
+    padding-top: 0;
+  }
+}
